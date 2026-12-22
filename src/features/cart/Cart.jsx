@@ -6,10 +6,12 @@ import {
   selectTotalPrice,
 } from "./cartSlice";
 
+import { selectUserName } from "../user/userSlice";
+
 function Cart() {
-  const userName = useSelector((state) => state.user.name);
   const cartItems = useSelector((state) => state.cart);
   const totalPrice = useSelector(selectTotalPrice);
+  const userName = useSelector(selectUserName);
   const dispatch = useDispatch();
 
   return (

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { setName } from "./userslice";
+import { setName } from "./userSlice";
 import { selectTotalItems } from "../cart/cartSlice";
 
 function Header() {
@@ -9,6 +9,7 @@ function Header() {
   const dispatch = useDispatch();
 
   function handleSubmit(e) {
+    if (draft.trim().length === 0) return;
     e.preventDefault();
     dispatch(setName(draft));
 

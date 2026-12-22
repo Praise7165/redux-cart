@@ -12,4 +12,6 @@ export const userSlice = createSlice({
 
 export const { setName } = userSlice.actions;
 
+export const selectUserName = (state) => state.user.name;
+
 export default userSlice.reducer;
